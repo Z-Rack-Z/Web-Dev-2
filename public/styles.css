@@ -1,0 +1,110 @@
+/* Start here. These settings apply to every page served by the Express app. */
+:root {
+  --background: #f6f4ed;
+  --surface: #fffefa;
+  --text: #202b29;
+  --accent: #175e51;
+  --on-accent: #ffffff;
+  --border: #a6b6ab;
+  --body-font: "Segoe UI", Arial, sans-serif;
+  --heading-font: Georgia, "Times New Roman", serif;
+  --page-width: 52rem;
+  --spacing: 1rem;
+  --radius: 0.5rem;
+}
+
+/* Page layout */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding-inline: var(--spacing);
+  color: var(--text);
+  background: var(--background);
+  font-family: var(--body-font);
+  line-height: 1.6;
+}
+
+.site-nav, .page {
+  max-width: var(--page-width);
+  margin-inline: auto;
+}
+
+/* Navigation links and the current page */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) / 2) var(--spacing);
+  padding-block: var(--spacing);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav a {
+  padding-block: 0.35em;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-nav a:hover, .site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.35em;
+}
+
+/* Content, headings and paragraphs */
+.page {
+  margin-block: calc(var(--spacing) * 2);
+  padding: clamp(var(--spacing), 5vw, calc(var(--spacing) * 3));
+  border-top: 0.3rem solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.page p {
+  max-width: 60ch;
+  margin: var(--spacing) 0 0;
+  font-size: 1.125rem;
+}
+
+/* Signup form */
+form, label { display: grid; }
+form {
+  max-width: 28rem;
+  margin-top: calc(var(--spacing) * 1.5);
+  gap: var(--spacing);
+}
+
+label { gap: 0.3em; }
+input, button {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.65em 0.9em;
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  color: var(--text);
+  background: var(--surface);
+}
+
+button {
+  justify-self: start;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

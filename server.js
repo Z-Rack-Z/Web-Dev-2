@@ -1,49 +1,55 @@
 const express = require('express');
+const path = require('node:path');
+const { page, wantsPage, sendMessage } = require('./page');
 const app = express();
 
 const PORT = 3026;
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/', (req, res) => {
-  res.send('Welcome to Web Development II.');
+  const welcome = 'Welcome to Web Development II.';
+  sendMessage(req, res, welcome, welcome, 'html');
 });
 
 app.get('/about', (req, res) => {
-  res.type('text').send('This server was built by Zachary Rackers for Web Development II, Week 1.');
+  sendMessage(req, res, 'About', 'This server was built by Zachary Rackers for Web Development II, Week 1.');
 });
 
 app.get('/week/1', (req, res) => {
-  res.send('In Week 1 we used Node, npm, and Express to build and debug a server that handles GET and POST requests.');
+  sendMessage(req, res, 'Week 1', 'In Week 1 we used Node, npm, and Express to build and debug a server that handles GET and POST requests.', 'html');
 });
 
 app.get('/time', (req, res) => {
-  res.send(new Date().toLocaleTimeString());
+  sendMessage(req, res, 'Server time', new Date().toLocaleTimeString(), 'html');
 });
 
 app.get('/search', (req, res) => {
-  res.type('text').send(`You searched for: ${req.query.q}`);
+  sendMessage(req, res, 'Search', `You searched for: ${req.query.q}`);
 });
 
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/signup', (req, res) => {
-  res.send(`<form method="POST" action="/signup">
+  const form = `<form method="POST" action="/signup">
   <label>Name: <input type="text" name="name"></label>
   <label>Email: <input type="email" name="email"></label>
   <button type="submit">Sign up</button>
-</form>`);
+</form>`;
+  res.send(wantsPage(req, res) ? page(req.path, 'Sign up', form) : form);
 });
 
 app.post('/signup', (req, res) => {
   console.log(req.body);
-  res.type('text').send(`Thanks for signing up, ${req.body.name}!`);
+  sendMessage(req, res, 'Sign up', `Thanks for signing up, ${req.body.name}!`);
 });
 
 app.get('/parse', (req, res) => {
   try {
     const data = JSON.parse(req.query.data);
-    res.type('text').send('Parsed OK: ' + JSON.stringify(data));
+    sendMessage(req, res, 'Parse JSON', 'Parsed OK: ' + JSON.stringify(data));
   } catch (err) {
-    res.status(400).type('text').send('Please enter valid JSON. ' + err.message);
+    res.status(400);
+    sendMessage(req, res, 'Parse JSON', 'Please enter valid JSON. ' + err.message);
   }
 });
 
