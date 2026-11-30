@@ -1,4 +1,4 @@
-/* Start here. These settings apply to every page served by the Express app. */
+/* Change the colors and fonts for the whole site here. */
 :root {
   --background: #f6f4ed;
   --surface: #fffefa;
@@ -13,7 +13,6 @@
   --radius: 0.5rem;
 }
 
-/* Page layout */
 * { box-sizing: border-box; }
 
 body {
@@ -25,12 +24,13 @@ body {
   line-height: 1.6;
 }
 
+/* Keep the menu and page lined up. */
 .site-nav, .page {
   max-width: var(--page-width);
   margin-inline: auto;
 }
 
-/* Navigation links and the current page */
+/* Let the menu wrap on a small screen. */
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -45,13 +45,13 @@ body {
   text-decoration: none;
 }
 
+/* Underline a link when it's active or hovered. */
 .site-nav a:hover, .site-nav a[aria-current="page"] {
   text-decoration: underline;
   text-decoration-thickness: 0.15em;
   text-underline-offset: 0.35em;
 }
 
-/* Content, headings and paragraphs */
 .page {
   margin-block: calc(var(--spacing) * 2);
   padding: clamp(var(--spacing), 5vw, calc(var(--spacing) * 3));
@@ -75,7 +75,7 @@ h1 {
   font-size: 1.125rem;
 }
 
-/* Signup form */
+/* Put each signup field on its own line. */
 form, label { display: grid; }
 form {
   max-width: 28rem;
@@ -107,4 +107,5 @@ button {
 }
 
 button:hover { text-decoration: underline; }
+/* Show an outline when someone tabs to a link or field. */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

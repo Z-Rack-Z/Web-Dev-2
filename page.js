@@ -1,14 +1,15 @@
-// In a browser, wrap the route's content in a page that loads the shared CSS.
-// For curl's default Accept: */*, keep the original response.
+// Check if the request asks for HTML.
 function wantsPage(req, res) {
   res.vary('Accept');
   return req.accepts(['text/plain', 'text/html']) === 'text/html';
 }
 
+// Show things like < and > as regular text.
 function escapeText(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
+// Links for the menu.
 const navigation = [
   ['/', 'Home'],
   ['/about', 'About'],
@@ -17,7 +18,9 @@ const navigation = [
   ['/signup', 'Sign up'],
 ];
 
+// Use this layout for each page.
 function page(path, title, content) {
+  // Mark the link for the page we're on.
   const links = navigation.map(([href, label]) => {
     const current = path === href ? ' aria-current="page"' : '';
     return `<a href="${href}"${current}>${label}</a>`;
@@ -41,8 +44,10 @@ function page(path, title, content) {
 </html>`;
 }
 
+// The browser gets a full page. A normal curl request gets just the message.
 function sendMessage(req, res, title, message, type = 'text') {
   if (!wantsPage(req, res)) return res.type(type).send(message);
+  // Only show the message once.
   const content = title === message ? '' : `<p>${escapeText(message)}</p>`;
   return res.type('html').send(page(req.path, title, content));
 }
