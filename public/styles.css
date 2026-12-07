@@ -109,3 +109,16 @@ button {
 button:hover { text-decoration: underline; }
 /* Show an outline when someone tabs to a link or field. */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.book-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: var(--spacing);
+}
+#book-list {
+  padding-left: 1.4rem;
+  margin-block: 1.25rem 2rem;
+}
+#book-list li { margin-block: 0.45rem; }
+#book-status:empty { display: none; }

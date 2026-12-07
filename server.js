@@ -1,13 +1,24 @@
 // npm start runs this file.
 const express = require('express');
-const path = require('node:path');
+const morgan = require('morgan');
 const { page, wantsPage, sendMessage } = require('./page');
 const app = express();
 
+// Save the visit time before the routes handle the request.
+app.use((req, res, next) => {
+  req.visitTime = Date.now();
+  console.log('Request: ' + req.method + ' ' + req.url);
+  next();
+});
+app.use(morgan('dev'));
+
+// Read JSON for the API and form fields for signup.
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static('public'));
+
 // My assigned port is 3000 + 26.
 const PORT = 3026;
-// The browser gets the CSS from the public folder.
-app.use(express.static(path.join(__dirname, 'public')));
 
 // This is the home page.
 app.get('/', (req, res) => {
@@ -32,9 +43,6 @@ app.get('/time', (req, res) => {
 app.get('/search', (req, res) => {
   sendMessage(req, res, 'Search', `You searched for: ${req.query.q}`);
 });
-
-// This lets the signup code read the form fields.
-app.use(express.urlencoded({ extended: true }));
 
 // GET shows the signup form.
 app.get('/signup', (req, res) => {
@@ -62,6 +70,49 @@ app.get('/parse', (req, res) => {
     res.status(400);
     sendMessage(req, res, 'Parse JSON', 'Please enter valid JSON. ' + err.message);
   }
+});
+
+app.get('/visit', (req, res) => {
+  res.json({ visitTime: req.visitTime });
+});
+
+app.get('/greet', (req, res) => {
+  const name = req.query.name || 'stranger';
+  res.json({ message: 'Hello, ' + name + '!' });
+});
+
+app.get('/users/:id', (req, res) => {
+  res.json({ userId: req.params.id });
+});
+
+function requireToken(req, res, next) {
+  if (req.headers['x-token'] === 'let-me-in') {
+    next(); // The token matches, so the route can run.
+  } else {
+    res.status(403).json({ error: 'Forbidden' });
+  }
+}
+
+app.get('/api/secret', requireToken, (req, res) => {
+  res.json({ message: 'Welcome in' });
+});
+
+const booksRouter = require('./routes/books');
+app.use('/api/books', booksRouter);
+
+app.get('/boom', (req, res) => {
+  throw new Error('Boom: demonstration failure');
+});
+
+// A request gets here when no route has answered it.
+app.use((req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
+
+// Log the error here and give the client a short message.
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: 'Internal server error' });
 });
 
 // Start listening for visitors.

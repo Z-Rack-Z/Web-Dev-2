@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book list</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="/" aria-current="page">Home</a>
+    <a href="/about">About</a>
+    <a href="/week/1">Week 1</a>
+    <a href="/time">Time</a>
+    <a href="/signup">Sign up</a>
+  </nav>
+  <main class="page">
+    <h1>Book list</h1>
+    <ul id="book-list"></ul>
+    <div class="book-inputs">
+      <label for="new-title">Title<input id="new-title" type="text"></label>
+      <label for="new-author">Author<input id="new-author" type="text"></label>
+      <button id="add-btn" type="button" disabled>Add book</button>
+    </div>
+    <p id="book-status" role="status"></p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
